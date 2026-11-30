@@ -5,6 +5,7 @@ A simple Angular todo list to add, complete and delete tasks.
 <p align="center">
   <img src="images/screenshot.png" alt="Todo app with three tasks, one marked as done" width="560">
 </p>
+
 ## Overview
 
 The app keeps the task list in an Angular signal. The user types a task and clicks "Add". Clicking a task marks it as done (strikethrough), and "Delete" removes it. Tasks are kept in memory only, so they reset when the page reloads.
@@ -52,7 +53,3 @@ Angular 22 (standalone components, signals, `@for` control flow), TypeScript, CS
 ├── angular.json
 └── package.json
 ```
-
-## License
-
-MIT
