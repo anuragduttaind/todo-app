@@ -1,59 +1,58 @@
-# TodoApp
+# Todo App
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.2.0.
+A simple Angular todo list to add, complete and delete tasks.
 
-## Development server
+<p align="center">
+  <img src="images/screenshot.png" alt="Todo app with three tasks, one marked as done" width="560">
+</p>
+## Overview
 
-To start a local development server, run:
+The app keeps the task list in an Angular signal. The user types a task and clicks "Add". Clicking a task marks it as done (strikethrough), and "Delete" removes it. Tasks are kept in memory only, so they reset when the page reloads.
 
-```bash
-ng serve
-```
+## Features
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+- Add a task. Empty or blank input is ignored.
+- Mark a task as done or not done by clicking it.
+- Delete a task.
+- State managed with Angular signals and immutable updates.
+- Unit tests with Vitest for adding, toggling and deleting tasks.
 
-## Code scaffolding
+## Run locally
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
+Requirements: Node.js 22.22 or later.
 
 ```bash
-ng build
+git clone https://github.com/anuragduttaind/todo-app.git
+cd todo-app
+npm ci
+npm start      # http://localhost:4200
+npm test       # unit tests (Vitest)
+npm run build  # production build in dist/
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+## Tech stack
 
-## Running unit tests
+Angular 22 (standalone components, signals, `@for` control flow), TypeScript, CSS, Vitest.
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+## Project structure
 
-```bash
-ng test
+```
+.
+├── src/
+│   ├── index.html
+│   ├── main.ts
+│   └── app/
+│       ├── app.ts        # task list state and actions
+│       ├── app.html      # input, button and task list
+│       ├── app.css
+│       └── app.spec.ts   # unit tests
+├── public/favicon.ico
+├── images/screenshot.png
+├── .github/workflows/deploy.yml  # GitHub Pages deployment
+├── angular.json
+└── package.json
 ```
 
-## Running end-to-end tests
+## License
 
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+MIT
