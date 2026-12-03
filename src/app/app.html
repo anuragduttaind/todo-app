@@ -1,30 +1,45 @@
 <h2>Todo App</h2>
 
-<input
-  placeholder="Write something..."
-  [value]="newTodo()"
-  (input)="newTodo.set($event.target.value)"
->
+<!-- A form, so the Enter key also adds the task -->
+<form (submit)="$event.preventDefault(); addTodo()">
+  <input
+    placeholder="Write something..."
+    aria-label="New task"
+    [value]="newTodo()"
+    (input)="newTodo.set($any($event.target).value)"
+  >
 
-<button (click)="addTodo()">Add</button>
+  <button type="submit">Add</button>
+</form>
 
 <hr>
 
-<ul>
-  @for (todo of todos(); track $index) {
-    <li>
-      <span>{{ $index + 1 }}</span>
+@if (todos().length === 0) {
+  <p class="empty">No tasks yet. Add one above.</p>
+} @else {
+  <ul>
+    @for (todo of todos(); track $index) {
+      <li [class.done]="todo.done">
+        <span>{{ $index + 1 }}</span>
 
-      <span
-        (click)="toggleTodo($index)"
-        [style.text-decoration]="todo.done ? 'line-through' : 'none'"
-      >
-        {{ todo.text }}
-      </span>
+        <label>
+          <input
+            type="checkbox"
+            [checked]="todo.done"
+            (change)="toggleTodo($index)"
+          >
+          {{ todo.text }}
+        </label>
 
-      <button (click)="deleteTodo($index)">Delete</button>
-    </li>
-  }
-</ul>
+        <button type="button" (click)="deleteTodo($index)" [attr.aria-label]="'Delete ' + todo.text">Delete</button>
+      </li>
+    }
+  </ul>
 
-
+  <div class="summary">
+    <span>{{ remaining() }} of {{ todos().length }} left</span>
+    @if (remaining() < todos().length) {
+      <button type="button" class="link" (click)="clearCompleted()">Clear completed</button>
+    }
+  </div>
+}
